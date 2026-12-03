@@ -1,0 +1,18 @@
+{
+  "name": "Orders",
+  "description": "Example dashboard. Counts rows in the orders table.",
+  "collection": "Templates",
+  "parameters": [],
+  "tabs": [],
+  "dashcards": [
+    {
+      "card_ref": 1,
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [],
+      "visualization_settings": {}
+    }
+  ]
+}

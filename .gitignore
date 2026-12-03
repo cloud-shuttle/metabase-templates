@@ -1,0 +1,8 @@
+/mbtemplate
+/dist/
+*.exe
+.env
+schema_audit.json
+health_report.json
+mbtemplate.json
+applied.json

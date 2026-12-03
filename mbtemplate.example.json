@@ -1,0 +1,10 @@
+{
+  "url": "http://localhost:3000",
+  "targets": {
+    "local": {
+      "database": "Sample Database",
+      "schema": "",
+      "collection": "Templates"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "original_id": 1,
+  "name": "Orders",
+  "display": "table",
+  "dataset_query": {
+    "database": "{{database}}",
+    "type": "query",
+    "query": {
+      "source-table": "{{table:orders}}",
+      "aggregation": [
+        [
+          "count"
+        ]
+      ]
+    }
+  },
+  "visualization_settings": {}
+}

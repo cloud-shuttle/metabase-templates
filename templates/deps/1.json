@@ -1,0 +1,160 @@
+{
+  "dataset_query": {
+    "database": "{{database}}",
+    "lib/type": "mbql/query",
+    "stages": [
+      {
+        "expressions": [
+          [
+            "datetime-diff",
+            {
+              "lib/expression-name": "Age",
+              "lib/uuid": "737154de-10b2-4937-bad7-28cdc2b813cd"
+            },
+            [
+              "field",
+              {
+                "base-type": "type/Date",
+                "effective-type": "type/Date",
+                "join-alias": "People - User",
+                "lib/uuid": "44be48a3-984a-4113-ac6e-97bd812b8599"
+              },
+              "{{field:PEOPLE.BIRTH_DATE}}"
+            ],
+            [
+              "now",
+              {
+                "lib/uuid": "c1513748-74b4-4919-b97d-813e3fc0ac7f"
+              }
+            ],
+            "year"
+          ]
+        ],
+        "joins": [
+          {
+            "alias": "People - User",
+            "conditions": [
+              [
+                "=",
+                {
+                  "lib/uuid": "ca222b38-64e3-4aa3-b423-b6df8619b837"
+                },
+                [
+                  "field",
+                  {
+                    "base-type": "type/Integer",
+                    "effective-type": "type/Integer",
+                    "lib/uuid": "aede84b8-7c79-42f7-980f-c4efd08a53c8"
+                  },
+                  "{{field:ORDERS.USER_ID}}"
+                ],
+                [
+                  "field",
+                  {
+                    "base-type": "type/BigInteger",
+                    "effective-type": "type/BigInteger",
+                    "join-alias": "People - User",
+                    "lib/uuid": "744bbfe0-b0ad-41b9-bfb3-c632b5e7d7f9"
+                  },
+                  "{{field:PEOPLE.ID}}"
+                ]
+              ]
+            ],
+            "fields": [
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "effective-type": "type/Text",
+                  "join-alias": "People - User",
+                  "lib/uuid": "cb2b2846-2983-43ca-843f-c3b11419a83d"
+                },
+                "{{field:PEOPLE.EMAIL}}"
+              ],
+              [
+                "field",
+                {
+                  "base-type": "type/Text",
+                  "effective-type": "type/Text",
+                  "join-alias": "People - User",
+                  "lib/uuid": "609adc9a-584c-48ae-9b3a-c1142a46d90c"
+                },
+                "{{field:PEOPLE.STATE}}"
+              ]
+            ],
+            "lib/type": "mbql/join",
+            "stages": [
+              {
+                "lib/type": "mbql.stage/mbql",
+                "source-table": "{{table:PEOPLE}}"
+              }
+            ],
+            "strategy": "left-join"
+          }
+        ],
+        "lib/type": "mbql.stage/mbql",
+        "source-table": "{{table:ORDERS}}"
+      }
+    ]
+  },
+  "description": "Sample orders joined with products",
+  "display": "table",
+  "enable_embedding": false,
+  "name": "Orders + People",
+  "original_id": 1,
+  "type": "model",
+  "visualization_settings": {
+    "table.cell_column": "SUBTOTAL",
+    "table.columns": [
+      {
+        "enabled": true,
+        "name": "ID"
+      },
+      {
+        "enabled": true,
+        "name": "USER_ID"
+      },
+      {
+        "enabled": true,
+        "name": "PRODUCT_ID"
+      },
+      {
+        "enabled": true,
+        "name": "SUBTOTAL"
+      },
+      {
+        "enabled": true,
+        "name": "TAX"
+      },
+      {
+        "enabled": true,
+        "name": "TOTAL"
+      },
+      {
+        "enabled": true,
+        "name": "DISCOUNT"
+      },
+      {
+        "enabled": true,
+        "name": "CREATED_AT"
+      },
+      {
+        "enabled": true,
+        "name": "QUANTITY"
+      },
+      {
+        "enabled": true,
+        "name": "EMAIL"
+      },
+      {
+        "enabled": true,
+        "name": "Age"
+      },
+      {
+        "enabled": true,
+        "name": "STATE"
+      }
+    ],
+    "table.pivot_column": "SOURCE"
+  }
+}

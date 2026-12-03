@@ -1,0 +1,25 @@
+{
+  "tables": {
+    "reporting_orders": "mart_orders",
+    "reporting_customers": "mart_customers"
+  },
+  "fields": {
+    "order_status": "status",
+    "customer_name": "name"
+  },
+  "exempt_tables": ["lookup_regions"],
+  "table_fields": {
+    "reporting_orders": {
+      "customer_name": "account_name"
+    }
+  },
+  "parameters": {
+    "order_status": "status"
+  },
+  "parameter_labels": {
+    "status": "Status"
+  },
+  "native_columns": {
+    "order_status": "status"
+  }
+}
